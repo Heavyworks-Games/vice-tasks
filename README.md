@@ -13,9 +13,11 @@ follow along next to its tab — or change the list while it works.
     (with a note); reword a step or attach a note.
   - `tasks_add` — more steps, at the end or after / before a step.
   - `tasks_read` — the current list, plus what the user changed.
-- **Live checklist** next to the agent's tab: every step, the current one spinning, finished ones
-  struck through, done/total in the header. It closes itself a little after the last step.
-- **Tasks tab**: every list (in progress, left unfinished, finished), with progress, the agent,
+- **Live checklist** in the agent's tab: every step, the current one spinning, finished ones
+  struck through, done/total in the header. Change it right there: click a step's circle to check or
+  uncheck it, double-click a step to reword it, type in the box at the bottom to add one. It closes
+  itself a little after the last step.
+- **Tasks tab** (Modules menu; pin it to the title bar if you like): every list (in progress, left unfinished, finished), with progress, the agent,
   the project folder and a link back to the agent's tab. Check or uncheck steps, edit them
   (double-click), add steps, drag to reorder, skip, block, add a note, delete, copy as Markdown.
 - **Your changes reach the agent**: every check, edit, new or removed step is handed to the agent
@@ -26,7 +28,8 @@ Lists are stored in the module's data folder (`tasks.json`); nothing leaves your
 ## Requirements
 
 - Vice with module support; the checklist card needs a Vice that knows `checklist` activity cards
-  (older versions show the steps as a plain card).
+  (older versions show the steps as a plain card), and editing on the card a Vice with `editable`
+  checklists (older versions show it read-only; the Tasks tab still works).
 - The **Agent Tools** module (gives agents the tools). Agent Tools 0.3.2+ adds the project folder
   and keeps its own call card out of the way.
 

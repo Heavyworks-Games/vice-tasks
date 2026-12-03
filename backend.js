@@ -56,7 +56,9 @@ function cardView(list) {
     iconModuleId: vice.moduleId,
     status,
     checklist: true,
-    items: list.steps.map((s) => ({ id: s.id, label: s.text.length > 110 ? s.text.slice(0, 109) + '…' : s.text, detail: s.note ? s.note.slice(0, 90) : undefined, status: ITEM_STATUS[s.status] || 'waiting' })),
+    // check / reword / add steps right on the card (Vice with editable checklists; others ignore it)
+    editable: list.status !== 'closed',
+    items: list.steps.map((s) => ({ id: s.id, label: s.text.length > 200 ? s.text.slice(0, 199) + '…' : s.text, detail: s.note ? s.note.slice(0, 90) : undefined, status: ITEM_STATUS[s.status] || 'waiting' })),
     actions: [{ id: 'open', label: 'Open in Tasks', kind: 'default' }],
     autoCollapseMs: 6000,
   };
@@ -220,9 +222,28 @@ async function registerTools() {
   }
 }
 
+/** A step checked / reworded / added on the checklist card: the same as doing it in the Tasks tab. */
+function cardEdit(listId, item) {
+  try {
+    const list = store.get(listId);
+    if (!list || list.status === 'closed' || list.status === 'deleted') return;
+    if (item.op === 'toggle') {
+      const step = list.steps.find((s) => s.id === item.id);
+      if (step) store.userStatus(listId, step.id, step.status === 'done' ? 'todo' : 'done');
+    } else if (item.op === 'edit') {
+      if (list.steps.some((s) => s.id === item.id)) store.userEdit(listId, item.id, String(item.text || ''));
+    } else if (item.op === 'add') {
+      store.userAdd(listId, String(item.text || ''), item.id || null);
+    }
+  } catch (err) {
+    vice.log('card edit failed:', err && err.message);
+  }
+}
+
 if (typeof vice.on === 'function') {
-  vice.on('activity-action', ({ cardId, actionId }) => {
+  vice.on('activity-action', ({ cardId, actionId, item }) => {
     const listId = String(cardId || '').replace(/^list-/, '');
+    if (item && typeof item === 'object') return cardEdit(listId, item);
     if (actionId === 'open') {
       saveSettings({ last: listId });
       send('focus', { id: listId });
