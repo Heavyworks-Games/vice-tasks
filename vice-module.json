@@ -1,0 +1,25 @@
+{
+  "id": "tasks",
+  "name": "Tasks",
+  "version": "0.1.0",
+  "description": "Your AI agent's plan as a live checklist: it lists the steps of the job, checks them off as it goes, and you can edit the list while it works.",
+  "author": "HeavyWorks Games",
+  "icon": "icon.svg",
+  "repository": "https://github.com/Heavyworks-Games/vice-tasks",
+  "backend": "backend.js",
+  "backgroundStart": true,
+  "ui": {
+    "entry": "ui/index.html",
+    "title": "Tasks"
+  },
+  "titlebar": {
+    "title": "Tasks"
+  },
+  "permissions": [],
+  "uses": [
+    "agent-tools"
+  ],
+  "engines": {
+    "vice": ">=0.1.0"
+  }
+}
