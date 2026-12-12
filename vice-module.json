@@ -1,7 +1,7 @@
 {
   "id": "tasks",
   "name": "Tasks",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Your AI agent's plan as a live checklist: it lists the steps of the job, checks them off as it goes, and you can edit the list while it works.",
   "author": "HeavyWorks Games",
   "icon": "icon.svg",

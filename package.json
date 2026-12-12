@@ -1,6 +1,6 @@
 {
   "name": "vice-tasks",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "license": "UNLICENSED",
   "description": "Tasks module for Vice: an AI agent's step list as a live checklist the user can follow and edit.",

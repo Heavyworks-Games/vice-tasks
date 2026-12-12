@@ -181,7 +181,6 @@ function ListView({ list, tab, setMenu }) {
       <header className="lv-head">
         <div className="lv-title-row">
           <Editable className="lv-title" value={list.title} editing={renaming} setEditing={setRenaming} onSave={(t) => api('rename', list.id, t)} />
-          <span className="grow" />
           {list.status === 'active' ? (
             <button className="btn" onClick={() => api('close', list.id)} title="Stop tracking this list (the agent's next plan starts a new one anyway)">
               Close list
